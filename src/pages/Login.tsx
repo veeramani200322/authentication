@@ -1,16 +1,15 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { AuthLayout } from '../components/AuthLayout';
 import { AuthInput } from '../components/AuthInput';
 import { PasswordInput } from '../components/PasswordInput';
 import { AuthButton } from '../components/AuthButton';
-import { AuthDivider } from '../components/AuthDivider';
-import { GoogleButton } from '../components/GoogleButton';
 import { isValidEmail } from '../utils/validation';
 import '../styles/login.css';
 
 export function Login() {
+  const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [rememberMe, setRememberMe] = useState(true);
@@ -35,9 +34,9 @@ export function Login() {
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
-    setDemoMessage(
-      `Demo login successful for ${email.trim()} (Remember me: ${rememberMe ? 'On' : 'Off'}). No backend is connected.`
-    );
+    const rawName = email.trim().split('@')[0] || 'User';
+    const displayName = rawName.charAt(0).toUpperCase() + rawName.slice(1);
+    navigate('/welcome', { state: { name: displayName, email: email.trim() } });
   };
 
   return (
@@ -103,15 +102,6 @@ export function Login() {
           Sign Up
         </Link>
       </p>
-
-      <AuthDivider />
-
-      <GoogleButton
-        label="Log in with Google"
-        onClick={() =>
-          setDemoMessage('Demo UI only: Google authentication is not connected.')
-        }
-      />
     </AuthLayout>
   );
 }

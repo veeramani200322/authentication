@@ -5,8 +5,6 @@ import { AuthLayout } from '../components/AuthLayout';
 import { AuthInput } from '../components/AuthInput';
 import { PasswordInput } from '../components/PasswordInput';
 import { AuthButton } from '../components/AuthButton';
-import { AuthDivider } from '../components/AuthDivider';
-import { GoogleButton } from '../components/GoogleButton';
 import { isValidEmail } from '../utils/validation';
 import '../styles/signup.css';
 
@@ -162,15 +160,6 @@ export function Signup() {
           Log In
         </Link>
       </p>
-
-      <AuthDivider />
-
-      <GoogleButton
-        label="Sign up with Google"
-        onClick={() =>
-          setDemoMessage('Demo UI only: Google authentication is not connected.')
-        }
-      />
     </AuthLayout>
   );
 }

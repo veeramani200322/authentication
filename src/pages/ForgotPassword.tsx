@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { AuthLayout } from '../components/AuthLayout';
 import { AuthInput } from '../components/AuthInput';
 import { AuthButton } from '../components/AuthButton';
@@ -8,14 +8,12 @@ import { isValidEmail } from '../utils/validation';
 import '../styles/forgot-password.css';
 
 export function ForgotPassword() {
+  const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [error, setError] = useState<string | undefined>();
-  const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSendOtp = (e: FormEvent) => {
     e.preventDefault();
-    setSubmitted(false);
-
     if (!email.trim()) {
       setError('Please enter your email address.');
       return;
@@ -26,7 +24,7 @@ export function ForgotPassword() {
     }
 
     setError(undefined);
-    setSubmitted(true);
+    navigate('/verify-otp', { state: { email: email.trim() } });
   };
 
   return (
@@ -42,18 +40,11 @@ export function ForgotPassword() {
       <header className="auth-header">
         <h1 className="auth-title">Reset Password</h1>
         <p className="auth-subtitle">
-          Enter your email address and we&apos;ll send you a reset link
+          Enter your email address and we&apos;ll send you an OTP
         </p>
       </header>
 
-      {submitted && (
-        <div className="auth-banner auth-banner--success">
-          Simulated reset link sent to <strong>{email.trim()}</strong>. (Demo mode: no email was
-          actually sent.)
-        </div>
-      )}
-
-      <form onSubmit={handleSubmit} noValidate>
+      <form onSubmit={handleSendOtp} noValidate>
         <AuthInput
           id="forgot-email"
           label="Email Address"
@@ -67,7 +58,7 @@ export function ForgotPassword() {
 
         <div className="auth-btn-center">
           <AuthButton type="submit" variant="mint">
-            Send Reset Link
+            Send OTP
           </AuthButton>
         </div>
       </form>
