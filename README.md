@@ -25,12 +25,14 @@ A clean, responsive three-page frontend authentication interface built with Reac
 # Install dependencies
 npm install
 
+# Apple Silicon (M1/M2/M3/M4) Macs: if you hit a missing native binding error, run:
+npm install @rolldown/binding-darwin-arm64 lightningcss-darwin-arm64 --no-save
+
 # Start development server (http://localhost:3000)
 npm run dev
 
 # Build for production
 npm run build
-
 frontend-/
 ├── public/images/       # Landscape illustrations (forest, sunset, ocean)
 ├── src/
