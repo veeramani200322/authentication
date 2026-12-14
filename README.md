@@ -21,3 +21,4 @@ npm run build
 ```
 ## Notes
 - This is a frontend-only UI project with hardcoded/demo validation and simulated success messages. No backend, database, or real authentication provider is connected.
+- 
