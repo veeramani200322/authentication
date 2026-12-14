@@ -1,24 +1,40 @@
-# Authentication UI
-A three-page frontend-only authentication interface built with React, TypeScript, and Vite.
-## Pages & Routes
-- **Login** (`/login`) — Email and password inputs with show/hide toggle, Remember me checkbox, Forgot password link, demo login feedback, and Google login UI button.
-- **Signup** (`/signup`) — Full name, email, password, and repeat password inputs with validation, Terms of Service & Privacy Policy checkbox, demo signup feedback, and Google signup UI button.
-- **Forgot Password** (`/forgot-password`) — Back navigation, email input with validation, and simulated reset-link confirmation.
+# Welcome — Authentication UI
+A clean, responsive three-page frontend authentication interface built with React, TypeScript, and Vite.
 ## Tech Stack
-- React 19
-- React Router (`react-router-dom`)
-- TypeScript
-- Vite
+![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![React Router](https://img.shields.io/badge/React_Router-7-CA4245?style=for-the-badge&logo=reactrouter&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-Custom_Themes-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+## Pages & Routes
+| Page | Route | Theme | Features |
+| :--- | :--- | :--- | :--- |
+| **Login** | `/login` | Forest & Mint | Email, password with show/hide toggle, Remember me, Forgot password link, demo login feedback, Google UI button |
+| **Signup** | `/signup` | Plum & Orange | Name, email, password & repeat password with show/hide, Terms & Privacy checkbox, validation, Google UI button |
+| **Forgot Password** | `/forgot-password` | Forest & Mint | Back navigation, email validation, simulated reset-link confirmation |
 ## Getting Started
 ```bash
+# Install dependencies
 npm install
+# Start development server (http://localhost:3000)
 npm run dev
-```
-Open `http://localhost:3000/login` in your browser.
-## Build
-```bash
+# Build for production
 npm run build
 ```
-## Notes
-- This is a frontend-only UI project with hardcoded/demo validation and simulated success messages. No backend, database, or real authentication provider is connected.
-- 
+## Project Structure
+```text
+frontend-/
+├── public/images/       # Landscape illustrations (forest, sunset, ocean)
+├── src/
+│   ├── components/      # Shared UI components (AuthLayout, AuthInput, PasswordInput, etc.)
+│   ├── pages/           # Login, Signup, and ForgotPassword pages
+│   ├── styles/          # Global and page-specific stylesheets
+│   ├── utils/           # Form validation helpers
+│   ├── App.tsx          # Route configuration
+│   └── main.tsx         # Application entry point
+├── index.html
+├── package.json
+└── vite.config.ts
+```
+> **Note:** This is a frontend-only UI project using demo/simulated form feedback with no backend or real authentication connected.
+> 
