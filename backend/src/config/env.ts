@@ -26,7 +26,7 @@ const envSchema  = z.object({
 const parsed = envSchema.safeParse(process.env);
 
 if (!parsed.success){
-    console.error("Invalid enviroment variable: ")
+    console.error("Invalid environment variable: ")
     for (const issue of parsed.error.issues) {
         console.error(` -${issue.path.join(".")}: ${issue.message}`);
     }
@@ -34,7 +34,7 @@ if (!parsed.success){
 }
 
 export const env = parsed.data;
-export const Env = typeof env;
+export type Env = typeof env;
 
 export const isProd = env.NODE_ENV === "production";
 export const isTest = env.NODE_ENV === "test";
