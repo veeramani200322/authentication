@@ -1,7 +1,6 @@
-cat <<'EOF' > README.md
 # Welcome — Authentication UI
 
-A clean, responsive four-page frontend authentication interface built with React, TypeScript, and Vite.
+A clean, responsive frontend authentication interface built with React, TypeScript, and Vite.
 
 ## Tech Stack
 
@@ -29,21 +28,28 @@ npm install
 # Apple Silicon (M1/M2/M3/M4) Macs: if you hit a missing native binding error, run:
 npm install @rolldown/binding-darwin-arm64 lightningcss-darwin-arm64 --no-save
 
-# Start development server (http://localhost:3000)
+# Start development server
 npm run dev
 
 # Build for production
 npm run build
+```
 
-frontend-/
+## Project Structure
+
+```text
+frontend/
 ├── public/images/       # Landscape illustrations (forest, sunset, ocean)
 ├── src/
 │   ├── components/      # Shared UI components (AuthLayout, AuthInput, PasswordInput, etc.)
-│   ├── pages/           # Login, Signup, ForgotPassword, and Welcome pages
+│   ├── pages/           # Login, Signup, ForgotPassword, VerifyOtp, ResetPassword, Welcome
 │   ├── styles/          # Global and page-specific stylesheets
 │   ├── utils/           # Form validation helpers
 │   ├── App.tsx          # Route configuration
 │   └── main.tsx         # Application entry point
+├── .gitignore
 ├── index.html
 ├── package.json
+├── tsconfig.json
 └── vite.config.ts
+```
